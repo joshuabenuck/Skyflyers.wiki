@@ -1,5 +1,11 @@
 This page describes the classes provided by the vusb-analyzer codebase. It may be useful as a common data model for the usb passthrough code.
 
+## General Notes
+
+  * Not much of the code has GTK / UI dependencies. This has made it easy to get running in a unit testing environment.
+  * There are two to three different parsing schemes employed. The DescriptorGroup uses the Struct module. The SetupPacket uses direct struct references, manual byte extraction, and Struct.EnumDict. The UsbmonLogParser uses manual byte extraction with magic number / value comparisons.
+  * There are places where the dependency inversion principle is violated. Callbacks will need to be introduced to break the tight coupling in the current code. For example, Device knows about ControlDescriptor and vice versa.
+
 ## Decode
 
 Provides decoders for common USB packets. Requires Types and Struct. Minimal UI code at the bottom.
