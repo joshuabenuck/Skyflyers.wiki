@@ -39,4 +39,24 @@ Essentially a UI class though no direct UI lib dependency. Requires Types.Color.
 
 ## View
 
-Contains majority of actual UI code.
+Contains majority of actual UI code. The non-UI code parses log files into event objects and then creates an internal model (rooted at Bus) which is then walked to populate the event objects with more data by decoding various packets.
+
+Event objects contain the following interesting properties by the end of this:
+
+  * 0, Time: " %.06fs "%event.timestamp + "fr.%d "%event.frame + ":%d "%event.lineNumber
+  * 1, Device: str(event.dev)
+  * 2, Transfer: event.getTransferString()
+  * 3, Transfer Icon: Style.directionIcons[event.dir]
+  * 4, Setup: event.getHexSetup() or '' + "   "
+  * 5, Data (summary): "Status: %s"%event.status or event.getHexDump(summarize=True)
+  * 6, Decoded (summary): event.decodedSummary
+  * 7, Color name: 
+  * 8, Data length: % "0x04X" %(event.datalen or 0)
+  * 9, Event object: event
+
+Other properties:
+
+  * event.data
+  * event.time
+  * event.hasSetupData()
+  * event.isDataTransaction()
